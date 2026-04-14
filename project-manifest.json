@@ -1,0 +1,82 @@
+{
+  "name": "MCP Product Compare",
+  "description": "Visual, interactive product comparison platform powered by MCP tools. Customers search products via Tavily, compare across websites with rich UI, and get guided purchase recommendations — all through an enriched visual experience from search to buy.",
+  "project_type": "saas",
+  "stack": {
+    "backend": "Node.js + TypeScript",
+    "frontend": "React 18 + Vite + Tailwind CSS + pnpm",
+    "database": "none (session-scoped in-memory)",
+    "deployment": "local-first + Claude Desktop MCP server"
+  },
+  "evaluation": {
+    "api_base_url": "stdio://mcp-server",
+    "ui_base_url": "http://localhost:5173",
+    "health_check": "http://localhost:5173"
+  },
+  "execution": {
+    "default_mode": "lean",
+    "max_self_heal_attempts": 3,
+    "max_auto_iterations": 50,
+    "coverage_threshold": 80,
+    "session_chaining": true,
+    "agent_team_size": "auto",
+    "teammate_model": "sonnet",
+    "model_routing": {
+      "strategy": "cloud-only",
+      "reasoning_agents": {
+        "model": "claude-opus",
+        "agents": ["architect", "evaluator"]
+      },
+      "code_gen_agents": {
+        "model": "claude-sonnet",
+        "agents": ["generator", "test-engineer", "code-reviewer", "security-reviewer", "ui-designer", "ui-standards-reviewer"]
+      },
+      "local_model": null
+    },
+    "context_budgets": {
+      "strategy": "balanced",
+      "prompt_caching": true
+    }
+  },
+  "verification": {
+    "mode": "local",
+    "start_command": "pnpm dev",
+    "test_command": "pnpm test",
+    "playwright_base_url": "http://localhost:5173"
+  },
+  "ai_native": {
+    "type": "agentic",
+    "framework": "custom",
+    "agent_count": 1,
+    "agent_llm": "groq",
+    "protocols": ["mcp"],
+    "communication_pattern": "hub-and-spoke",
+    "human_oversight": "hotl",
+    "guardrails": "input",
+    "checkpointing": false,
+    "tool_orchestration": "parallel-and-sequential"
+  },
+  "external_services": {
+    "groq": {
+      "purpose": "LLM inference for chat + tool routing",
+      "env_var": "GROQ_API_KEY",
+      "default_model": "llama-3.3-70b-versatile"
+    },
+    "tavily": {
+      "purpose": "Web search for laptop prices and specs",
+      "env_var": "TAVILY_API_KEY"
+    }
+  },
+  "findings_reporting": {
+    "enabled": false,
+    "target_repo": "rlpatrao/claude-harness-forge",
+    "categories": ["build-failure", "gate-issue", "agent-behavior", "documentation-gap"],
+    "last_reported": null
+  },
+  "forge_version": {
+    "version": "1.0.0",
+    "sha": "local",
+    "scaffolded_at": "2026-04-14T12:00:00Z",
+    "upgraded_at": null
+  }
+}

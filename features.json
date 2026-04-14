@@ -1,0 +1,435 @@
+[
+  {
+    "id": "E1-S1",
+    "category": "foundation",
+    "story": "Set up pnpm workspace and project scaffolding",
+    "group": "A",
+    "description": "pnpm monorepo with 5 packages: types, config, services, mcp-server, ui. Vite + Tailwind + TypeScript.",
+    "steps": [
+      "AC-1: pnpm install succeeds for all 5 packages",
+      "AC-2: pnpm build compiles without TS errors",
+      "AC-3: pnpm dev starts Vite on :5173",
+      "AC-4: pnpm lint checks all files",
+      "AC-5: pnpm typecheck passes"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E1-S2",
+    "category": "foundation",
+    "story": "Define shared TypeScript types and interfaces",
+    "group": "A",
+    "description": "All TypeScript interfaces in types package: LaptopSpec, PriceListing, ChatMessage, AppState, etc.",
+    "steps": [
+      "AC-1: All interfaces importable from types package",
+      "AC-2: LaptopSpec has 16 fields with correct types",
+      "AC-3: ChatMessage has role union type",
+      "AC-4: AppState has all required fields",
+      "AC-5: FileUploadInput file_type is csv|json union",
+      "AC-6: ValidationError includes code and message"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E1-S3",
+    "category": "foundation",
+    "story": "Create config package with environment and constants",
+    "group": "A",
+    "description": "Environment loader, constants, column aliases, radar normalization, Groq fallback models, system prompt.",
+    "steps": [
+      "AC-1: .env keys accessible via config",
+      "AC-2: Constants exported with correct values",
+      "AC-3: COLUMN_ALIASES covers all LaptopSpec fields",
+      "AC-4: Radar normalization ranges defined",
+      "AC-5: FALLBACK_MODELS array has 4 models",
+      "AC-6: SYSTEM_PROMPT describes laptop assistant"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S1",
+    "category": "backend",
+    "story": "MCP server skeleton with tool registration",
+    "group": "B",
+    "description": "MCP server registers 5 tools via registerAppTool with stub handlers and _meta.ui.resourceUri metadata.",
+    "steps": [
+      "AC-1: tools/list returns 5 tools",
+      "AC-2: Each tool has _meta.ui.resourceUri",
+      "AC-3: Stub handlers return mock data",
+      "AC-4: Invalid input returns MCP error",
+      "AC-5: Server uses stdio transport",
+      "AC-6: resources/read returns rawHtml"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S2",
+    "category": "backend",
+    "story": "Implement TavilySearchService",
+    "group": "B",
+    "description": "Search for laptops and find prices across shopping sites via Tavily API.",
+    "steps": [
+      "AC-1: search() returns LaptopSpec array from Tavily",
+      "AC-2: Specs extracted from results",
+      "AC-3: findPrices() returns PriceListing array",
+      "AC-4: No results returns empty array",
+      "AC-5: API errors throw ServiceError",
+      "AC-6: Duplicates flagged"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S3",
+    "category": "backend",
+    "story": "Implement FileParserService",
+    "group": "B",
+    "description": "Parse CSV and JSON files into LaptopSpec objects with fuzzy column matching.",
+    "steps": [
+      "AC-1: CSV exact column mapping works",
+      "AC-2: CSV fuzzy column mapping works",
+      "AC-3: JSON array parsing works",
+      "AC-4: Missing columns throw ParseError",
+      "AC-5: >5MB throws ValidationError",
+      "AC-6: >100 rows truncated",
+      "AC-7: Empty cells become N/A",
+      "AC-8: Price cleaning works"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S4",
+    "category": "backend",
+    "story": "Implement AggregationService",
+    "group": "B",
+    "description": "Normalize prices, parse specs from text, deduplicate products, merge from multiple sources.",
+    "steps": [
+      "AC-1: normalizePrice handles ₹ format",
+      "AC-2: normalizePrice converts USD to INR",
+      "AC-3: parseSpecs extracts from unstructured text",
+      "AC-4: normalizeWeight converts lbs to kg",
+      "AC-5: deduplicate merges same products",
+      "AC-6: Conflicts tracked in SourceConflict"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S5",
+    "category": "backend",
+    "story": "Implement ComparisonService",
+    "group": "B",
+    "description": "Compare 2-4 laptops with normalized radar data, highlights, and ratings aggregation.",
+    "steps": [
+      "AC-1: compare() returns ComparisonResult",
+      "AC-2: Cheapest laptop highlighted",
+      "AC-3: Radar normalization 0-100 scale",
+      "AC-4: Aspect filtering works",
+      "AC-5: >4 laptops throws error",
+      "AC-6: All-N/A laptop excluded from radar",
+      "AC-7: Tied values produce no badge"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E2-S6",
+    "category": "backend",
+    "story": "Wire services to MCP tool handlers and createUIResource",
+    "group": "B",
+    "description": "Replace stub handlers with real service calls. Generate rawHtml UI resources for each tool.",
+    "steps": [
+      "AC-1: search_laptops calls TavilySearchService",
+      "AC-2: find_prices produces price HTML",
+      "AC-3: upload_file calls FileParserService",
+      "AC-4: compare_laptops calls ComparisonService",
+      "AC-5: get_specifications fetches detailed specs",
+      "AC-6: createUIResource produces valid iframe HTML"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E3-S1",
+    "category": "frontend",
+    "story": "Build AppShell layout with sidebar and dual panes",
+    "group": "C",
+    "description": "Dual-pane split view: sidebar (56px), chat (40%), dashboard (60%), draggable divider, responsive.",
+    "steps": [
+      "AC-1: AppShell renders all child components",
+      "AC-2: Pane divider draggable 20-80%",
+      "AC-3: Sidebar collapses to 56px",
+      "AC-4: Mobile stacks with tabs at <768px",
+      "AC-5: TopBar shows logo + model selector",
+      "AC-6: BottomBar shows token usage"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E3-S2",
+    "category": "frontend",
+    "story": "Implement GroqChatService and ToolExecutor",
+    "group": "C",
+    "description": "Groq LLM integration with streaming, tool call routing, parallel/sequential execution, token estimation.",
+    "steps": [
+      "AC-1: sendMessage sends to Groq with system prompt",
+      "AC-2: Tool calls routed to MCP server",
+      "AC-3: Independent tools run in parallel",
+      "AC-4: Dependent tools run sequentially",
+      "AC-5: Message history capped at 50",
+      "AC-6: Token estimation warns at >50% remaining"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E3-S3",
+    "category": "frontend",
+    "story": "Build ChatPanel with messages, input, and streaming",
+    "group": "C",
+    "description": "Chat UI with message bubbles, text input, file upload button, typing indicator, tool call badges.",
+    "steps": [
+      "AC-1: Send button sends message",
+      "AC-2: Streaming response with typing indicator",
+      "AC-3: ToolCallBadge shows tool name",
+      "AC-4: Auto-scroll pauses on scroll up",
+      "AC-5: Empty input disables Send",
+      "AC-6: Upload button accepts csv/json",
+      "AC-7: File upload triggers tool"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E3-S4",
+    "category": "frontend",
+    "story": "Build DashboardPane with AppRenderer integration",
+    "group": "C",
+    "description": "Dashboard renders MCP tool results as AppRenderer iframes. Stacks vertically, scrollable, empty state.",
+    "steps": [
+      "AC-1: AppRenderer renders UI resource in iframe",
+      "AC-2: Results stack newest-on-top",
+      "AC-3: Empty state shows welcome message",
+      "AC-4: useAutoResize adjusts iframe height",
+      "AC-5: Max 20 rendered AppRenderers"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E3-S5",
+    "category": "frontend",
+    "story": "Build ModelSelector, TokenCounter, and ApiStatus",
+    "group": "C",
+    "description": "Sidebar widgets: Groq model dropdown, token usage progress bar, API connection indicators.",
+    "steps": [
+      "AC-1: ModelSelector fetches models from Groq API",
+      "AC-2: Falls back to hardcoded list on error",
+      "AC-3: Selection persists to localStorage",
+      "AC-4: Non-tool-calling models show warning",
+      "AC-5: TokenCounter shows colored progress bar",
+      "AC-6: ApiStatus shows green/red indicators"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E4-S1",
+    "category": "frontend",
+    "story": "Build SearchResultsView and LaptopCard",
+    "group": "D",
+    "description": "MCP App View: responsive grid of laptop cards with specs, prices, ratings, and Compare button.",
+    "steps": [
+      "AC-1: Grid renders correct number of cards",
+      "AC-2: Card shows brand, model, price, specs, rating, source",
+      "AC-3: Empty state on no results",
+      "AC-4: Compare button adds to pool",
+      "AC-5: useAutoResize adjusts iframe",
+      "AC-6: useHostStyles matches host design"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E4-S2",
+    "category": "frontend",
+    "story": "Build PriceComparisonView and PriceGroupChart",
+    "group": "D",
+    "description": "MCP App View: horizontal bar chart of prices across sites with Buy link for cheapest.",
+    "steps": [
+      "AC-1: Bar chart shows site, price bar, amount",
+      "AC-2: Sorted lowest to highest, cheapest highlighted",
+      "AC-3: Out of stock grayed with label",
+      "AC-4: Buy button links to cheapest retailer",
+      "AC-5: Single site shows note"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E4-S3",
+    "category": "frontend",
+    "story": "Build FileUploadResultView with column mapping",
+    "group": "D",
+    "description": "MCP App View: parsed product cards with column mapping banner and Search Prices / Compare buttons.",
+    "steps": [
+      "AC-1: Header shows filename and row count",
+      "AC-2: Column mapping banner with confidence colors",
+      "AC-3: Product cards with specs and action buttons",
+      "AC-4: Search Prices calls find_prices",
+      "AC-5: Compare Selected calls compare_laptops"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E4-S4",
+    "category": "frontend",
+    "story": "Build ComparisonDashboardView with RadarChart and all panels",
+    "group": "D",
+    "description": "MCP App View: side-by-side cards, radar chart, price chart, ratings, highlight badges, tooltips, Buy link.",
+    "steps": [
+      "AC-1: SideBySideCards with green/red highlighting",
+      "AC-2: 5-axis SVG radar chart",
+      "AC-3: Grouped price bar chart",
+      "AC-4: Star ratings side-by-side",
+      "AC-5: Highlight badges for winners",
+      "AC-6: SpecTooltip on hover",
+      "AC-7: N/A for missing specs",
+      "AC-8: Best Deal with Buy link"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E4-S5",
+    "category": "frontend",
+    "story": "Build SpecDetailView with categorized spec table",
+    "group": "D",
+    "description": "MCP App View: categorized collapsible spec sections with Compare and Find Prices actions.",
+    "steps": [
+      "AC-1: Collapsible category sections render",
+      "AC-2: Two-column label-value layout",
+      "AC-3: Action buttons at footer",
+      "AC-4: Tooltips on hover",
+      "AC-5: N/A for missing specs"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E5-S1",
+    "category": "polish",
+    "story": "Add token estimation and API exhaustion handling",
+    "group": "E",
+    "description": "Token cost warning before expensive queries. API exhaustion with actionable suggestions.",
+    "steps": [
+      "AC-1: TokenWarning shows estimate vs remaining",
+      "AC-2: Simplify suggestion offered",
+      "AC-3: Rate limit auto-retry",
+      "AC-4: Invalid key error message",
+      "AC-5: ApiExhausted shows options"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E5-S2",
+    "category": "polish",
+    "story": "Add limitation banners, session warning, and error states",
+    "group": "E",
+    "description": "Frontend-surfaced limitation messages from architecture.md. Session loss warning. Consistent error banners.",
+    "steps": [
+      "AC-1: LimitationBanner shows correct message per type",
+      "AC-2: Non-tool-calling model warning",
+      "AC-3: Approximate values marked with ~",
+      "AC-4: SessionWarning on beforeunload",
+      "AC-5: Error banners with Retry/Dismiss"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E5-S3",
+    "category": "polish",
+    "story": "Responsive layout and mobile tab navigation",
+    "group": "E",
+    "description": "Mobile stacked layout with Chat/Dashboard tabs. Smooth desktop-to-mobile transition.",
+    "steps": [
+      "AC-1: Stacked layout at <768px",
+      "AC-2: Tab switching preserves state",
+      "AC-3: New content badge on inactive tab",
+      "AC-4: Smooth resize transition",
+      "AC-5: Charts resize on mobile"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  },
+  {
+    "id": "E5-S4",
+    "category": "polish",
+    "story": "Claude Desktop configuration and integration README",
+    "group": "E",
+    "description": "Setup docs and config snippet for adding MCP server to Claude Desktop.",
+    "steps": [
+      "AC-1: README has step-by-step instructions",
+      "AC-2: config.example.json is valid",
+      "AC-3: Tools appear in Claude Desktop",
+      "AC-4: UI resources available from Claude Desktop"
+    ],
+    "passes": true,
+    "last_evaluated": "2026-04-14T08:49:18.439Z",
+    "failure_reason": null,
+    "failure_layer": null
+  }
+]

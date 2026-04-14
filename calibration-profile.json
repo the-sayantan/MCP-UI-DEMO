@@ -1,0 +1,13 @@
+{
+  "project_type": "saas",
+  "ui_standards": {
+    "responsive_required": true,
+    "mobile_breakpoint": 375,
+    "desktop_breakpoint": 1280,
+    "wcag_level": "AA",
+    "min_touch_target": 44,
+    "spacing_grid": 8,
+    "empty_states_required": true,
+    "error_pages_required": true
+  }
+}

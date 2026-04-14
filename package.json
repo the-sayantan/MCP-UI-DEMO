@@ -1,0 +1,29 @@
+{
+  "name": "mcp-product-compare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "node --import tsx packages/mcp-server/src/start-http.ts & pnpm --filter @mcp-product-compare/ui dev",
+    "dev:server": "node --import tsx packages/mcp-server/src/start-http.ts",
+    "dev:ui": "pnpm --filter @mcp-product-compare/ui dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint 'packages/*/src/**/*.{ts,tsx}' --max-warnings 0",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "dependencies": {
+    "@mcp-ui/client": "^7.0.0",
+    "@mcp-ui/server": "^6.1.0",
+    "@modelcontextprotocol/ext-apps": "^1.5.0"
+  }
+}
